@@ -116,6 +116,17 @@ header.hero .c .pre,header.hero .c .when{position:relative;z-index:4;text-shadow
 
 @media (min-width:721px){header.hero .fr>img{object-position:50% 85%}header.hero .fg{background-position:0 0,50% 85%;-webkit-mask-position:50% 85%;mask-position:50% 85%}}
 </style></head><body>
+<script>
+/* a reload always starts at the landing page */
+(function(){
+  try{ if ("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
+  var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  var reload = nav ? nav.type === "reload" : (performance.navigation && performance.navigation.type === 1);
+  if (reload && location.hash) history.replaceState(null, "", location.pathname + location.search);
+  if (reload || !location.hash) { scrollTo(0, 0); addEventListener("load", function(){ scrollTo(0, 0); }); }
+})();
+</script>
+
 <title>Kadeem &amp; Dagemawit</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -616,6 +627,10 @@ footer nav{gap:0 1.2rem}footer nav a{padding:.6rem .2rem}
   header.hero.short .c .pre{font-size:1.7rem;margin-bottom:.3rem}
   header.hero.short .c h1{font-size:2.7rem}
   header.hero.short .c .when{margin-top:.9rem}
+}
+@media (max-width:720px){
+  header.hero .c .when{margin-top:3.4rem}
+  header.hero.short .c .when{margin-top:2.6rem}
 }
 </style>
 
