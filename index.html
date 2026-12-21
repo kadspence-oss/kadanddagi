@@ -1031,6 +1031,25 @@ document.querySelectorAll(".fc").forEach((c) => {
   back.addEventListener("click", () => set(false));
 });
 
+// hero: keep the names sitting just behind our heads on any desktop screen size
+(function(){
+  const fr = document.querySelector(".hero .fr"), c = document.querySelector(".hero .c"), h1 = c && c.querySelector("h1");
+  if (!fr || !h1) return;
+  const IW = 2000, IH = 1333, POS = 0.62, HEAD = 859, OVER = 0.30;
+  function place() {
+    c.style.paddingBottom = "";
+    if (innerWidth <= 720) return;
+    const f = fr.getBoundingClientRect(), s = Math.max(f.width / IW, f.height / IH);
+    const head = (f.height - IH * s) * POS + HEAD * s;
+    const r = h1.getBoundingClientRect(), top = r.top - f.top;
+    const want = head - OVER * r.height;
+    const pb = parseFloat(getComputedStyle(c).paddingBottom) + (top - want);
+    c.style.paddingBottom = Math.max(40, pb) + "px";
+  }
+  place(); addEventListener("resize", place);
+  if (document.fonts) document.fonts.ready.then(place);
+})();
+
 // email links: open mail app, and copy the address as a fallback
 const toast = el("div", "toast"); toast.setAttribute("role", "status"); document.body.append(toast);
 document.querySelectorAll('a[href^="mailto:"]').forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
