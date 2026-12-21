@@ -1093,7 +1093,22 @@ document.querySelectorAll(".fc").forEach((c) => {
     const h = Math.round(innerHeight - (mob ? 12 : 20) - card.offsetHeight + overlap);
     hero.style.height = Math.max(420, h) + "px"; hero.style.minHeight = "0"; hero.style.maxHeight = "none";
   }
+  const zEls = [fr.querySelector("img"), fr.querySelector(".fg")].filter(Boolean);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let anims = null;
+  function zoom(z) {
+    const k = [{ transform: "scale(" + (z + 0.05) + ")" }, { transform: "scale(" + z + ")" }];
+    zEls.forEach(el => { el.style.animation = "none"; el.style.transformOrigin = "50% 100%"; el.style.transform = "scale(" + z + ")"; });
+    if (still) return;
+    if (anims) anims.forEach(a => a.effect.setKeyframes(k));
+    else anims = zEls.map(el => el.animate(k, { duration: 18000, easing: "ease-out" }));
+  }
+  function unzoom() {
+    if (anims) { anims.forEach(a => a.cancel()); anims = null; }
+    zEls.forEach(el => { el.style.animation = ""; el.style.transformOrigin = ""; el.style.transform = ""; });
+  }
   function place() {
+    if (innerWidth > 720) unzoom();
     fit();
     c.style.paddingBottom = "";
     const mob = innerWidth <= 720;
@@ -1108,7 +1123,7 @@ document.querySelectorAll(".fc").forEach((c) => {
       const o = f.height;
       let z = (o - (minTop + 0.38 * sh + 6)) / (o - head);
       z = Math.min(1.5, Math.max(1.36, z));
-      hero.style.setProperty("--z", z.toFixed(3));
+      zoom(z);
       head = o + (head - o) * z;
     }
     const el = mob ? h1.lastElementChild : h1;
