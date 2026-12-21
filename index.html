@@ -111,6 +111,8 @@ header.hero .c .pre,header.hero .c .when{position:relative;z-index:4;text-shadow
   header.hero .c .when{animation:rise 1.1s .75s ease-out both}
 }
 @media (max-width:720px) and (prefers-reduced-motion:reduce){header.hero .fr>img,header.hero .fg{animation:none;transform:scale(1.22)}header.hero .c .pre,header.hero .c h1,header.hero .c .when{animation:none}}
+
+@media (min-width:721px){header.hero .fr>img{object-position:50% 85%}header.hero .fg{background-position:0 0,50% 85%;-webkit-mask-position:50% 85%;mask-position:50% 85%}}
 </style></head><body>
 <title>Kadeem &amp; Dagemawit</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1052,12 +1054,21 @@ document.querySelectorAll(".fc").forEach((c) => {
 (function(){
   const fr = document.querySelector(".hero .fr"), c = document.querySelector(".hero .c"), h1 = c && c.querySelector("h1");
   if (!fr || !h1) return;
-  const IW = 2000, IH = 1333, POS = 0.62, HEAD = 859, OVER = 0.30;
+  const IW = 2000, IH = 1333, HEAD = 859, OVER = 0.30;
+  const hero = document.querySelector(".hero"), card = document.querySelector(".facts .card"), facts = document.querySelector(".facts");
+  function fit() {
+    hero.style.height = ""; hero.style.minHeight = ""; hero.style.maxHeight = "";
+    if (innerWidth <= 720 || !card) return;
+    const overlap = -parseFloat(getComputedStyle(facts).marginTop) || 0;
+    const h = Math.round(innerHeight - 20 - card.offsetHeight + overlap);
+    hero.style.height = Math.max(420, h) + "px"; hero.style.minHeight = "0"; hero.style.maxHeight = "none";
+  }
   function place() {
+    fit();
     c.style.paddingBottom = "";
     const mob = innerWidth <= 720;
     const f = fr.getBoundingClientRect(), s = Math.max(f.width / IW, f.height / IH);
-    let head = (f.height - IH * s) * POS + HEAD * s;
+    let head = (f.height - IH * s) * (mob ? 0.62 : 0.85) + HEAD * s;
     if (mob) { const o = f.height * 0.645; head = o + (head - o) * 1.22; }
     const el = mob ? h1.lastElementChild : h1;
     const r = el.getBoundingClientRect(), top = r.top - f.top;
