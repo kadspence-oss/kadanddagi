@@ -1196,6 +1196,8 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
 } else rv.forEach((n) => n.classList.add("vis"));
 
 // rsvp: guest-list lookup
+// Google Apps Script web app that writes to the "RSVP Responses" tab of the master sheet
+const RSVP_URL = "";
 let db = null;
 (async () => { try { db = await window.claude?.use?.("db"); } catch (e) { db = null; } })();
 const G = JSON.parse(document.getElementById("guestData").textContent);
@@ -1270,7 +1272,9 @@ form.addEventListener("submit", async (ev) => {
   const rec = { householdId: HH.id, household: HH.household, invite: HH.invite, joining: m, switchedToVirtual: HH.invite === "physical" && m === "virtual",
     guests: members.map((x) => ({ name: x.name, attending: x.attending === "yes" })), diet: m === "virtual" ? "" : $("#rDiet").value.trim(), message: $("#rMsg").value.trim(), at: new Date().toISOString() };
   let saved = false;
-  if (db) { try { const user = await window.claude.use("user"); const id = user && (await user.id()); if (id) { await db.doc("rsvps/" + id).set(rec); saved = true; } } catch (e) { saved = false; } }
+  const sb = form.querySelector("[type=submit]"); if (sb) { sb.disabled = true; sb.dataset.t = sb.textContent; sb.textContent = "Sending…"; }
+  if (RSVP_URL) { try { const r = await fetch(RSVP_URL, { method: "POST", body: JSON.stringify({ code: HH.id, ...rec }) }); const j = await r.json(); saved = !!(j && j.ok); } catch (e) { saved = false; } }
+  if (!saved && db) { try { const user = await window.claude.use("user"); const id = user && (await user.id()); if (id) { await db.doc("rsvps/" + id).set(rec); saved = true; } } catch (e) { saved = false; } }
   const yes = rec.guests.filter((g) => g.attending), no = rec.guests.filter((g) => !g.attending);
   const how = m === "virtual" ? "virtually, via the livestream" : "in person";
   const text = `RSVP – Kadeem & Dagemawit, September 11, 2027\nInvitation: ${rec.household} (${HH.invite === "virtual" ? "virtual" : "in-person"} invite)\nJoining: ${how}${rec.switchedToVirtual ? " (switched from in-person)" : ""}\n` +
@@ -1287,6 +1291,7 @@ form.addEventListener("submit", async (ev) => {
     b.onclick = async () => { try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; } catch (e) { const r = document.createRange(); r.selectNodeContents(pre); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); b.textContent = "Selected, now copy"; } };
     out.append(b);
   }
+  if (sb) { sb.disabled = false; sb.textContent = sb.dataset.t; }
   form.hidden = true; out.hidden = false;
 });
 </script>
