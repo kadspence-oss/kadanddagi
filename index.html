@@ -1190,7 +1190,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
 
 // rsvp: guest-list lookup
 // Google Apps Script web app that writes to the "RSVP Responses" tab of the master sheet
-const RSVP_URL = "";
+const RSVP_URL = "https://script.google.com/macros/s/AKfycbxAKauVXyHEVW-nwPht4TDJZrOyyHkHwR3aCU9lVJG3FV3dybvKLd5N16xc6IKrkexBsA/exec";
 let db = null;
 (async () => { try { db = await window.claude?.use?.("db"); } catch (e) { db = null; } })();
 const G = JSON.parse(document.getElementById("guestData").textContent);
