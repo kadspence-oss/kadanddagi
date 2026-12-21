@@ -99,7 +99,7 @@ header.hero .c .pre,header.hero .c .when{position:relative;z-index:4;text-shadow
 @keyframes kbm{from{transform:scale(1.36)}to{transform:scale(1.22)}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:720px){
-  header.hero .fr>img,header.hero .fg{transform-origin:50% 78%;animation:kbm 18s ease-out both}
+  header.hero .fr>img,header.hero .fg{transform-origin:50% 64.5%;animation:kbm 18s ease-out both}
   header.hero .c{padding-bottom:9.6rem}
   .hero .fr:after{background:linear-gradient(180deg,rgba(46,28,14,.40),rgba(46,28,14,.06) 30%,rgba(40,24,12,.16) 56%,rgba(32,20,10,.64))}
   header.hero .fg{background:linear-gradient(180deg,rgba(46,28,14,.40),rgba(46,28,14,.06) 30%,rgba(40,24,12,.16) 56%,rgba(32,20,10,.64)),url(photos/p13-cut.png) 50% 62%/cover no-repeat}
@@ -1058,7 +1058,7 @@ document.querySelectorAll(".fc").forEach((c) => {
     const mob = innerWidth <= 720;
     const f = fr.getBoundingClientRect(), s = Math.max(f.width / IW, f.height / IH);
     let head = (f.height - IH * s) * POS + HEAD * s;
-    if (mob) { const o = f.height * 0.78; head = o + (head - o) * 1.22; }
+    if (mob) { const o = f.height * 0.645; head = o + (head - o) * 1.22; }
     const el = mob ? h1.lastElementChild : h1;
     const r = el.getBoundingClientRect(), top = r.top - f.top;
     const want = head - (mob ? -0.4 : OVER) * r.height;
