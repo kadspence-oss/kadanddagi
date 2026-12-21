@@ -96,7 +96,7 @@ header.hero .c .pre,header.hero .c .when{position:relative;z-index:4;text-shadow
 @media (prefers-reduced-motion:reduce){.hero .fg{animation:none}}
 
 /* mobile hero: closer crop, warm light, gentle welcome */
-@keyframes kbm{from{transform:scale(1.37)}to{transform:scale(1.32)}}
+@keyframes kbm{from{transform:scale(1.55)}to{transform:scale(1.5)}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:720px){
   header.hero .fr>img,header.hero .fg{transform-origin:50% 100%;animation:kbm 18s ease-out both}
@@ -112,7 +112,7 @@ header.hero .c .pre,header.hero .c .when{position:relative;z-index:4;text-shadow
   header.hero .c h1{animation:rise 1.2s .45s ease-out both}
   header.hero .c .when{animation:rise 1.1s .75s ease-out both}
 }
-@media (max-width:720px) and (prefers-reduced-motion:reduce){header.hero .fr>img,header.hero .fg{animation:none;transform:scale(1.32)}header.hero .c .pre,header.hero .c h1,header.hero .c .when{animation:none}}
+@media (max-width:720px) and (prefers-reduced-motion:reduce){header.hero .fr>img,header.hero .fg{animation:none;transform:scale(1.5)}header.hero .c .pre,header.hero .c h1,header.hero .c .when{animation:none}}
 
 @media (min-width:721px){header.hero .fr>img{object-position:50% 85%}header.hero .fg{background-position:0 0,50% 85%;-webkit-mask-position:50% 85%;mask-position:50% 85%}}
 </style></head><body>
@@ -586,6 +586,32 @@ footer small{font:400 .84rem var(--mono);letter-spacing:.1em;color:#b7b0a2}
   .acard .code{font-size:2.1rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .fr>img{animation:none}.js [data-r]:not(.vis){opacity:1;transform:none}[data-r]{transition:none}}
+
+/* mobile polish */
+.fc-back{padding:.75rem .2rem;margin:-.45rem -.2rem}
+.rl a{padding:.5rem 0}
+footer nav{gap:0 1.2rem}footer nav a{padding:.6rem .2rem}
+@media (max-width:720px){
+  header.hero .c .when .sep{display:none}
+  header.hero .c .when span:not(.sep){display:block}
+  .facts{margin-top:-2.6rem}
+  .facts .f{padding:.75rem .9rem}
+  .facts .f .lab{font-size:.68rem;letter-spacing:.14em;margin-bottom:.2rem}
+  .facts .f b{font-size:1.06rem}
+  .facts .f small{font-size:.82rem;margin-top:.05rem}
+  .facts .acts{padding:.65rem .9rem;gap:.5rem;justify-content:center}
+  .facts .acts .btn{min-height:40px;padding:.4rem 1.1rem;font-size:.76rem}
+  .fq .duo{display:block;height:250px;max-width:360px;margin:1.4rem auto 2.2rem}
+  .fq .duo .pol{width:52%}
+  .fq .duo .pol:last-child{top:16%}
+  .fq h2{margin:.6rem 0 0}
+  .rs .pics .sc{font-size:2.05rem;left:0;bottom:2%}
+  .acard .code{width:2.5em}
+  .acard h4{font-size:1.02rem}
+  .acard .d{font-size:.76rem;letter-spacing:.1em}
+  .rlg{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:.5rem}
+  .rlg .lab{font-size:.7rem;letter-spacing:.1em;margin:0;gap:.4rem}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -635,7 +661,7 @@ footer small{font:400 .84rem var(--mono);letter-spacing:.1em;color:#b7b0a2}
     <div class="c">
       <p class="pre">Together with their families</p>
       <h1><span>Kadeem</span><span class="amp">&amp;</span><span>Dagemawit</span></h1>
-      <p class="when">September 11, 2027 · Westminster, Maryland</p>
+      <p class="when"><span>September 11, 2027</span><span class="sep"> · </span><span>Westminster, Maryland</span></p>
     </div>
   </div>
 </header>
@@ -742,9 +768,9 @@ footer small{font:400 .84rem var(--mono);letter-spacing:.1em;color:#b7b0a2}
         <p class="cap3">Drive time from each airport to the venue</p>
       </div>
       <div data-r>
-        <div class="acard"><span class="code">BWI</span><span class="d">35–40 miles · about 50 min</span><h4>Baltimore/Washington <span class="tag">Closest</span></h4><p>BWI is the recommended airport to come in through.</p></div>
-        <div class="acard"><span class="code">DCA</span><span class="d">60–70 miles · about 1.5 hrs</span><h4>Reagan National</h4></div>
-        <div class="acard"><span class="code">IAD</span><span class="d">75–85 miles · 1.5 to 2 hrs</span><h4>Washington Dulles</h4></div>
+        <div class="acard"><span class="code">BWI</span><span class="d">35–40 mi · about 50 min</span><h4>Baltimore/Washington <span class="tag">Closest</span></h4><p>BWI is the recommended airport to come in through.</p></div>
+        <div class="acard"><span class="code">DCA</span><span class="d">60–70 mi · about 1.5 hrs</span><h4>Reagan National</h4></div>
+        <div class="acard"><span class="code">IAD</span><span class="d">75–85 mi · 1.5 to 2 hrs</span><h4>Washington Dulles</h4></div>
       </div>
     </div>
 
@@ -824,7 +850,6 @@ footer small{font:400 .84rem var(--mono);letter-spacing:.1em;color:#b7b0a2}
       <svg class="house" role="img" aria-label="Line drawing of the Christian Royer House"><use href="#house"/></svg>
       <p class="cap2">The Christian Royer House, Westminster</p>
       <h2 class="h2">Saturday, September 11</h2>
-      <p class="lede">Everything happens at the Christian Royer House.</p>
     </div>
     <div class="oday" data-r>
       <div class="oday-card">
@@ -910,6 +935,8 @@ footer small{font:400 .84rem var(--mono);letter-spacing:.1em;color:#b7b0a2}
 <section class="sec" id="faq" data-edge="#f1ede3">
   <div class="wrap fq">
     <div class="side" data-r>
+      <p class="lab">Good to know</p>
+      <h2 class="h2">Questions</h2>
       <div class="duo">
         <figure class="pol" style="margin:0"><span class="tape" style="top:-11px;left:30%;transform:rotate(-8deg)"></span><img class="bw" src="photos/p6.jpg" alt="Kadeem and Dagemawit's hands, ring in focus"></figure>
         <figure class="pol" style="margin:0"><img src="photos/p23.jpg" style="object-position:50% 35%" alt="Dagemawit smiling as she hugs Kadeem"></figure>
@@ -935,7 +962,7 @@ footer small{font:400 .84rem var(--mono);letter-spacing:.1em;color:#b7b0a2}
   <div class="wrap">
     <svg class="house" aria-hidden="true" style="color:#e6e1d4;opacity:.85"><use href="#house"/></svg>
     <p class="nm">Kadeem <i>&amp;</i> Dagemawit</p>
-    <p class="where">September 11, 2027 · Christian Royer House, 817 Fridinger Mill Rd, Westminster, Maryland</p>
+    <p class="where">September 11, 2027 · Christian Royer House<br>817 Fridinger Mill Rd, Westminster, Maryland</p>
     <p class="mail">Questions? <a href="mailto:kadanddagi@gmail.com">kadanddagi@gmail.com</a></p>
     <nav aria-label="Footer"><a href="#home">Home</a><a href="#travel">Travel</a><a href="#events">Events</a><a href="#watch">Watch live</a><a href="#rsvp">RSVP</a><a href="#registry">Gifts</a><a href="#faq">FAQ</a></nav>
     <small>Kad &amp; Dagi · 09.11.2027</small>
@@ -1060,9 +1087,10 @@ document.querySelectorAll(".fc").forEach((c) => {
   const hero = document.querySelector(".hero"), card = document.querySelector(".facts .card"), facts = document.querySelector(".facts");
   function fit() {
     hero.style.height = ""; hero.style.minHeight = ""; hero.style.maxHeight = "";
-    if (innerWidth <= 720 || !card) return;
+    if (!card) return;
+    const mob = innerWidth <= 720;
     const overlap = -parseFloat(getComputedStyle(facts).marginTop) || 0;
-    const h = Math.round(innerHeight - 20 - card.offsetHeight + overlap);
+    const h = Math.round(innerHeight - (mob ? 12 : 20) - card.offsetHeight + overlap);
     hero.style.height = Math.max(420, h) + "px"; hero.style.minHeight = "0"; hero.style.maxHeight = "none";
   }
   function place() {
@@ -1071,14 +1099,14 @@ document.querySelectorAll(".fc").forEach((c) => {
     const mob = innerWidth <= 720;
     const f = fr.getBoundingClientRect(), s = Math.max(f.width / IW, f.height / IH);
     let head = (f.height - IH * s) * (mob ? 0.62 : 0.85) + HEAD * s;
-    if (mob) { const o = f.height; head = o + (head - o) * 1.32; }
+    if (mob) { const o = f.height; head = o + (head - o) * 1.5; }
     const el = mob ? h1.lastElementChild : h1;
     const r = el.getBoundingClientRect(), top = r.top - f.top;
     const want = head - (mob ? -0.15 : OVER) * r.height;
     const pb = parseFloat(getComputedStyle(c).paddingBottom) + (top - want);
     c.style.paddingBottom = Math.max(40, pb) + "px";
   }
-  place(); addEventListener("resize", place);
+  place(); let lastW = innerWidth; addEventListener("resize", () => { if (innerWidth > 720 || innerWidth !== lastW) { lastW = innerWidth; place(); } });
   if (document.fonts) document.fonts.ready.then(place);
 })();
 
