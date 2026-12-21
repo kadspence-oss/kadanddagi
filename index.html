@@ -96,7 +96,7 @@ header.hero .c .pre,header.hero .c .when{position:relative;z-index:4;text-shadow
 @media (prefers-reduced-motion:reduce){.hero .fg{animation:none}}
 
 /* mobile hero: closer crop, warm light, gentle welcome */
-@keyframes kbm{from{transform:scale(1.55)}to{transform:scale(1.5)}}
+@keyframes kbm{from{transform:scale(calc(var(--z,1.5) + .05))}to{transform:scale(var(--z,1.5))}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:720px){
   header.hero .fr>img,header.hero .fg{transform-origin:50% 100%;animation:kbm 18s ease-out both}
@@ -112,7 +112,7 @@ header.hero .c .pre,header.hero .c .when{position:relative;z-index:4;text-shadow
   header.hero .c h1{animation:rise 1.2s .45s ease-out both}
   header.hero .c .when{animation:rise 1.1s .75s ease-out both}
 }
-@media (max-width:720px) and (prefers-reduced-motion:reduce){header.hero .fr>img,header.hero .fg{animation:none;transform:scale(1.5)}header.hero .c .pre,header.hero .c h1,header.hero .c .when{animation:none}}
+@media (max-width:720px) and (prefers-reduced-motion:reduce){header.hero .fr>img,header.hero .fg{animation:none;transform:scale(var(--z,1.5))}header.hero .c .pre,header.hero .c h1,header.hero .c .when{animation:none}}
 
 @media (min-width:721px){header.hero .fr>img{object-position:50% 85%}header.hero .fg{background-position:0 0,50% 85%;-webkit-mask-position:50% 85%;mask-position:50% 85%}}
 </style></head><body>
@@ -1099,10 +1099,21 @@ document.querySelectorAll(".fc").forEach((c) => {
     const mob = innerWidth <= 720;
     const f = fr.getBoundingClientRect(), s = Math.max(f.width / IW, f.height / IH);
     let head = (f.height - IH * s) * (mob ? 0.62 : 0.85) + HEAD * s;
-    if (mob) { const o = f.height; head = o + (head - o) * 1.5; }
+    if (mob) {
+      // zoom so heads land just under the highest spot the names can reach
+      const sp = h1.lastElementChild;
+      c.style.paddingBottom = "3000px";
+      const minTop = sp.getBoundingClientRect().top - f.top, sh = sp.getBoundingClientRect().height;
+      c.style.paddingBottom = "";
+      const o = f.height;
+      let z = (o - (minTop + 0.38 * sh + 6)) / (o - head);
+      z = Math.min(1.5, Math.max(1.36, z));
+      hero.style.setProperty("--z", z.toFixed(3));
+      head = o + (head - o) * z;
+    }
     const el = mob ? h1.lastElementChild : h1;
     const r = el.getBoundingClientRect(), top = r.top - f.top;
-    const want = head - (mob ? -0.15 : OVER) * r.height;
+    const want = head - (mob ? 0.38 : OVER) * r.height;
     const pb = parseFloat(getComputedStyle(c).paddingBottom) + (top - want);
     c.style.paddingBottom = Math.max(40, pb) + "px";
   }
