@@ -1140,7 +1140,7 @@ document.querySelectorAll(".fc").forEach((c) => {
       const o = f.height;
       let z = (o - (minTop + 0.38 * sh + 6)) / (o - head);
       z = Math.min(1.75, Math.max(1.3, z));
-      zoom(z);
+      zoom(z); hero.style.setProperty("--zv", z);
       head = o + (head - o) * z;
     }
     const el = mob ? h1.lastElementChild : h1;
@@ -1148,6 +1148,19 @@ document.querySelectorAll(".fc").forEach((c) => {
     const want = head - (mob ? 0.38 : OVER) * r.height;
     const pb = parseFloat(getComputedStyle(c).paddingBottom) + (top - want);
     c.style.paddingBottom = Math.max(40, pb) + "px";
+    const wh = c.querySelector(".when");
+    if (wh) {
+      if (mob) {
+        // centre the date on the couple's midsection
+        const s2 = Math.max(f.width / IW, f.height / IH);
+        let feet = (f.height - IH * s2) * 0.62 + 1223 * s2;
+        const o = f.height, z = parseFloat(hero.style.getPropertyValue("--zv")) || 1.5;
+        feet = o + (feet - o) * z;
+        const mid = head + 0.43 * (feet - head);
+        const ct = c.getBoundingClientRect().top - f.top;
+        wh.style.top = Math.round(mid - ct - wh.offsetHeight / 2) + "px"; wh.style.bottom = "auto";
+      } else { wh.style.top = ""; wh.style.bottom = ""; }
+    }
   }
   place(); let lastW = innerWidth; addEventListener("resize", () => { if (innerWidth > 720 || innerWidth !== lastW) { lastW = innerWidth; place(); } });
   if (document.fonts) document.fonts.ready.then(place);
