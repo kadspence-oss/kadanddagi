@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kadeem and Dagemawit//Wedding livestream//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:livestream-20270911@kadanddagi.com
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:Watch live: Kadeem & Dagemawit's wedding
+DESCRIPTION:Go to https://kadanddagi.com\, tap Watch live and enter your name or RSVP code. Check the site for the start time (Maryland time).
+URL:https://kadanddagi.com/#watch
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kadeem & Dagemawit's wedding livestream is tomorrow
+TRIGGER:-PT12H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -121,6 +121,17 @@ header.hero .c .pre,header.hero .c .when{position:relative;z-index:4;text-shadow
 .fitnote a{text-decoration:underline;text-underline-offset:3px}
 .fittabs{display:none}
 @media (max-width:720px){.fittabs{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.3rem}.fittabs button{min-height:46px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:500 .78rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.fittabs button[aria-pressed="true"]{background:var(--ink);color:#f4f0e4}.fits[data-show="w"] .fm,.fits[data-show="m"] .fw{display:none}.fits h4{text-align:center;margin-top:1.6rem}.fitrow{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem .4rem}.fitrow figure{flex:0 0 calc((100% - .8rem)/3)}.fitrow figcaption{margin-top:.35rem}}
+.joinw{display:grid;grid-template-columns:1fr 1.5fr;gap:.9rem;margin:1.4rem 0 .4rem}
+.joinc{border:1px solid rgba(60,48,30,.22);border-radius:14px;padding:1.1rem 1.2rem;background:rgba(255,255,255,.35)}
+.joinc h3{margin:0 0 .5rem;font:500 .74rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#7a2f1f}
+.joinc p,.joinc li{margin:0;font-size:1rem;line-height:1.5;color:var(--ink)}
+.joinc ol{margin:0 0 .6rem;padding-left:1.15rem}.joinc li+li{margin-top:.4rem}
+.joinc a,.result a{text-decoration:underline;text-underline-offset:3px}
+#rsvpH{scroll-margin-top:96px}
+body[data-live="1"] .joinw{grid-template-columns:1fr}
+body[data-live="1"] .joinc:not(#wayLive){display:none}
+body[data-live="1"] #wayLive{border-color:#8d3a28;box-shadow:0 0 0 1px #8d3a28}
+@media (max-width:720px){.joinw{grid-template-columns:1fr}}
 </style></head><body>
 <script>
 /* a reload always starts at the landing page */
@@ -875,8 +886,14 @@ footer nav{gap:0 1.2rem}footer nav a{padding:.6rem .2rem}
       <span class="sc">Kindly reply</span>
     </div>
     <div data-r>
-      <h2 class="h2">Will you <em>join us?</em></h2>
-      <p class="lede" style="color:var(--ink)">Kindly RSVP right here. Enter your name to find your invitation, then let us know who can make it. Please RSVP for each member of your household listed on your invite.</p>
+      <h2 class="h2" id="rsvpH">Will you <em>join us?</em></h2>
+      <p class="lede" id="rsvpLede" style="color:var(--ink)">Whether you’re coming to Maryland or watching from home, please reply here for everyone named on your invitation.</p>
+      <div class="joinw">
+        <div class="joinc"><h3>In person</h3><p>Find your invitation, tell us who’s coming and add any dietary needs.</p></div>
+        <div class="joinc" id="wayLive"><h3>Watching online</h3>
+          <ol><li><b>Now:</b> find your invitation and let us know you’ll be watching.</li><li><b>On September 11, 2027:</b> come back to this website, tap Watch live and enter your name or code. Your link to the ceremony will be here.</li></ol>
+          <p>It’s free to watch. We’ll post the start time here closer to the day. <a href="livestream.ics">Add the date to your calendar</a></p></div>
+      </div>
       <div class="dates">
         <div><p class="lab" style="color:#7a2f1f">Kindly reply by</p><b>March 1, 2027</b></div>
       </div>
@@ -899,10 +916,10 @@ footer nav{gap:0 1.2rem}footer nav a{padding:.6rem .2rem}
             <label><input type="radio" name="mode" value="in-person"><span>In person in Westminster</span></label>
             <label><input type="radio" name="mode" value="virtual"><span>Virtually, via the livestream</span></label>
           </div>
-          <p class="hint" id="modeHint" hidden>Thank you for letting us know. We’ll plan for you on the livestream, and the link will be shared closer to the day.</p>
+          <p class="hint" id="modeHint" hidden>Thank you for letting us know. We’ll plan for you on the livestream. On September 11, come back here and tap Watch live for your link.</p>
         </div>
-        <p class="vnote" id="vNote" hidden>Your invitation is for our livestream, so you can celebrate with us from wherever you are. We’ll share the link closer to the day.</p>
-        <div class="fld"><span class="lab2">Who’s coming?</span>
+        <p class="vnote" id="vNote" hidden>Your invitation is for our livestream, so you can celebrate with us from wherever you are. Let us know who’ll be watching, then come back here on September 11 for your link.</p>
+        <div class="fld"><span class="lab2" id="whoLab">Who’s coming?</span>
           <p class="hint" style="margin-top:-.1rem">Please answer for everyone on your invitation. We aren’t able to add guests who aren’t listed.</p>
           <div id="members" class="members"></div>
         </div>
@@ -986,7 +1003,7 @@ const FAQ = [
   ["What time should I arrive?", "Please plan to arrive a little early so you’re seated before the ceremony begins. Exact times will be sent with your final details. Thank you!"],
   ["What should I wear?", "Formal attire in warm, earthy tones. Please avoid bright colors. Gentlemen, a full suit isn’t required: mixed pieces or a dress shirt and trousers are perfect too."],
   ["Where do I park?", "Drive to the end of the driveway and turn right onto the gravel drive behind the restroom trailer. Parking staff will direct you from there."],
-  ["Will there be a livestream?", "Yes. Virtual guests will receive the link and start time with their final details."],
+  ["Will there be a livestream?", "Yes, and it’s free to watch. Reply in the RSVP section so we know you’re joining online. On September 11, come back to this website, tap Watch live and enter your name or RSVP code for your link. We’ll post the start time here closer to the day."],
   ["Can I bring a plus-one?", "Unless otherwise indicated on your invitation, we are only able to accommodate the guests specifically named on your invitation. Thank you for understanding!"],
   ["Can I bring my children or other family members?", "Due to space limitations, we can only welcome the guests named on your invitation. This includes children of any age. If someone’s name isn’t on your invitation, we’re unfortunately unable to host them. You can see exactly who’s included when you look up your invitation in the RSVP section. Thank you for understanding!"]
 ];
@@ -1063,12 +1080,20 @@ FAQ.forEach(([q, a], i) => { const d = el("details"); if (i === 0) d.open = true
   if (/wear/i.test(q)) { d.append(outfitPhotos()); const pal = el("ul", "pal"); pal.setAttribute("aria-label", "Suggested colours"); PALETTE.forEach(([n, c]) => { const li = el("li"); const sw = el("span", "sw"); sw.style.background = c; li.append(sw, el("small", null, n)); pal.append(li); }); d.append(pal); }
   $("#faqList").append(d); });
 
-// "Watch live" and RSVP links: go to the RSVP code box
+function rsvpView(live) {
+  document.body.dataset.live = live ? "1" : "";
+  document.getElementById("rsvpH").innerHTML = live ? "Watch with us <em>live</em>" : "Will you <em>join us?</em>";
+  document.getElementById("rsvpLede").textContent = live ? "Can’t be with us in Maryland? You can still share the day with us from wherever you are. Here’s how." : "Whether you’re coming to Maryland or watching from home, please reply here for everyone named on your invitation.";
+}
+if (location.hash === "#watch") { rsvpView(true); addEventListener("load", () => setTimeout(() => document.getElementById("rsvpH").scrollIntoView(), 300)); }
+// "Watch live" and RSVP links: go to the RSVP section
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href="#watch"], a[href="#rsvp"]'); if (!a) return;
-  e.preventDefault();
+  e.preventDefault(); const live = a.getAttribute("href") === "#watch"; rsvpView(live);
   const m = document.getElementById("menu"); if (m && !m.hidden) { const x = document.getElementById("menuX"); if (x) x.click(); }
   const f = document.getElementById("findForm"), q = document.getElementById("fq");
+  // online guests see the steps first; no keyboard popping up over them
+  if (live) { document.getElementById("rsvpH").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   if (!f || f.hidden) { const r = document.getElementById("rsvp"); if (r) r.scrollIntoView({ behavior: "smooth" }); return; }
   f.scrollIntoView({ behavior: "smooth", block: "center" });
   if (q) setTimeout(() => q.focus({ preventScroll: true }), 600);
@@ -1229,7 +1254,7 @@ const mode = () => HH.invite === "virtual" ? "virtual" : ((form.querySelector("i
 function syncMode() {
   const m = mode(), v = m === "virtual";
   $("#dietBox").hidden = v || HH.invite === "virtual";
-  $("#modeHint").hidden = !(HH.invite === "physical" && v);
+  $("#modeHint").hidden = !(HH.invite === "physical" && v); $("#whoLab").textContent = v ? "Who’s watching?" : "Who’s coming?";
   form.querySelectorAll(".seg .yes+span").forEach((sp) => sp.textContent = v ? "Watching" : "Attending");
   form.querySelectorAll(".seg .no+span").forEach((sp) => sp.textContent = v ? "Can’t join" : "Can’t make it");
 }
@@ -1237,7 +1262,7 @@ function showHousehold(h) {
   HH = h; $("#hhName").textContent = h.household;
   const b = $("#hhBadge"); b.textContent = h.invite === "virtual" ? "Virtual invite" : "In-person invite"; b.className = "badge" + (h.invite === "virtual" ? " v" : "");
   $("#modeBox").hidden = h.invite !== "physical"; $("#vNote").hidden = h.invite !== "virtual";
-  form.querySelectorAll("input[name=mode]").forEach((i) => i.checked = false);
+  form.querySelectorAll("input[name=mode]").forEach((i) => i.checked = document.body.dataset.live === "1" && i.value === "virtual");
   const m = $("#members"); m.replaceChildren();
   h.guests.forEach((g, i) => {
     const row = el("div", "mem"); row.append(el("b", null, g));
@@ -1292,6 +1317,7 @@ form.addEventListener("submit", async (ev) => {
   const ul = el("ul"); rec.guests.forEach((g) => ul.append(el("li", null, `${g.name}: ${g.attending ? (m === "virtual" ? "watching" : "attending") : "can’t make it"}`)));
   if (saved) {
     out.append(el("h3", null, yes.length ? "Thank you, we can’t wait!" : "Thank you for letting us know"), el("p", null, yes.length ? `We’ve noted your reply. You’re joining ${how}.` : "We’ll miss you, and we’re grateful you told us."), ul);
+    if (yes.length && m === "virtual") { const p = el("p"); p.append("On September 11, 2027, come back to kadanddagi.com, tap Watch live and enter your name or your code, ", el("b", null, HH.id), ". Your link will be waiting. "); const c = el("a", null, "Add the date to your calendar"); c.href = "livestream.ics"; p.append(c); out.append(p); }
   } else {
     out.append(el("h3", null, "Almost done"), el("p", null, "This page couldn’t save your reply. Copy it below and email it to kadanddagi@gmail.com."), ul);
     const pre = el("pre", null, text); out.append(pre);
