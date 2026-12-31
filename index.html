@@ -912,7 +912,7 @@ footer nav{gap:0 1.2rem}footer nav a{padding:.6rem .2rem}
           <p class="hint" style="margin-top:-.1rem">Please answer for everyone on your invitation. We aren’t able to add guests who aren’t listed.</p>
           <div id="members" class="members"></div>
         </div>
-        <div class="fld" id="emailBox" hidden><label for="rEmail">Email for your livestream link</label><input type="email" id="rEmail" autocomplete="email" inputmode="email" placeholder="name@example.com"></div>
+        <div class="fld" id="emailBox"><label for="rEmail">Your email address</label><p class="hint" id="emailHint" style="margin-top:-.1rem"></p><input type="email" id="rEmail" required aria-describedby="emailHint" autocomplete="email" inputmode="email" placeholder="name@example.com"></div>
         <div class="fld" id="dietBox"><label for="rDiet">Dietary needs</label><input type="text" id="rDiet" placeholder="Allergies, vegetarian, none"></div>
         <div class="fld"><label for="rMsg">A note for us (optional)</label><textarea id="rMsg"></textarea></div>
         <p class="err" id="rErr" role="alert" hidden></p>
@@ -1272,7 +1272,7 @@ let HH = null;
 const mode = () => HH.invite === "virtual" ? "virtual" : ((form.querySelector("input[name=mode]:checked") || {}).value || "");
 function syncMode() {
   const m = mode(), v = m === "virtual";
-  $("#dietBox").hidden = v || HH.invite === "virtual"; $("#emailBox").hidden = !v;
+  $("#dietBox").hidden = v || HH.invite === "virtual"; $("#emailHint").textContent = v ? "We’ll send your livestream link here." : "So we can reach you with wedding details.";
   $("#modeHint").hidden = !(HH.invite === "physical" && v); $("#whoLab").textContent = v ? "Who’s watching?" : "Who’s coming?";
   form.querySelectorAll(".seg .yes+span").forEach((sp) => sp.textContent = v ? "Watching" : "Attending");
   form.querySelectorAll(".seg .no+span").forEach((sp) => sp.textContent = v ? "Can’t join" : "Can’t make it");
@@ -1321,11 +1321,12 @@ form.addEventListener("submit", async (ev) => {
   if (!m) { err.textContent = "Please choose whether you’ll join us in person or virtually."; err.hidden = false; return; }
   const members = HH.guests.map((g, i) => ({ name: g, attending: (form.querySelector(`input[name=m${i}]:checked`) || {}).value }));
   if (members.some((x) => !x.attending)) { err.textContent = "Please answer for everyone on your invitation."; err.hidden = false; return; }
-  const email = m === "virtual" && members.some((x) => x.attending === "yes") ? $("#rEmail").value.trim() : "";
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Please check your email address."; err.hidden = false; $("#rEmail").focus(); return; }
+  const email = $("#rEmail").value.trim();
+  if (!email) { err.textContent = "Please add your email address."; err.hidden = false; $("#rEmail").focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Please check your email address."; err.hidden = false; $("#rEmail").focus(); return; }
   err.hidden = true;
   const rec = { householdId: HH.id, household: HH.household, invite: HH.invite, joining: m, switchedToVirtual: HH.invite === "physical" && m === "virtual",
-    guests: members.map((x) => ({ name: x.name, attending: x.attending === "yes" })), diet: m === "virtual" ? "" : $("#rDiet").value.trim(), message: [email && "Livestream email: " + email, $("#rMsg").value.trim()].filter(Boolean).join(" | "), at: new Date().toISOString() };
+    guests: members.map((x) => ({ name: x.name, attending: x.attending === "yes" })), diet: m === "virtual" ? "" : $("#rDiet").value.trim(), message: ["Email: " + email, $("#rMsg").value.trim()].filter(Boolean).join(" | "), at: new Date().toISOString() };
   let saved = false;
   const sb = form.querySelector("[type=submit]"); if (sb) { sb.disabled = true; sb.dataset.t = sb.textContent; sb.textContent = "Sending…"; }
   if (RSVP_URL) { try { const r = await fetch(RSVP_URL, { method: "POST", body: JSON.stringify({ code: HH.id, ...rec }) }); const j = await r.json(); saved = !!(j && j.ok); } catch (e) { saved = false; } }
@@ -1339,7 +1340,7 @@ form.addEventListener("submit", async (ev) => {
   const ul = el("ul"); rec.guests.forEach((g) => ul.append(el("li", null, `${g.name}: ${g.attending ? (m === "virtual" ? "watching" : "attending") : "can’t make it"}`)));
   if (saved) {
     out.append(el("h3", null, yes.length ? "Thank you, we can’t wait!" : "Thank you for letting us know"), el("p", null, yes.length ? `We’ve noted your reply. You’re joining ${how}.` : "We’ll miss you, and we’re grateful you told us."), ul);
-    if (yes.length && m === "virtual") { const p = el("p"); p.append(email ? "We’ll send your livestream link to " + email + ". You can also return" : "On September 11, 2027, return", " to kadanddagi.com" + (email ? " on September 11, 2027" : "") + ", tap Watch live and enter your code, ", el("b", null, HH.id), ". "); const c = el("a", null, "Add the date to your calendar"); c.href = "livestream.ics"; p.append(c); out.append(p); }
+    if (yes.length && m === "virtual") { const p = el("p"); p.append("We’ll send your livestream link to " + email + ". You can also return to kadanddagi.com on September 11, 2027, tap Watch live and enter your code, ", el("b", null, HH.id), ". "); const c = el("a", null, "Add the date to your calendar"); c.href = "livestream.ics"; p.append(c); out.append(p); }
   } else {
     out.append(el("h3", null, "Almost done"), el("p", null, "This page couldn’t save your reply. Copy it below and email it to kadanddagi@gmail.com."), ul);
     const pre = el("pre", null, text); out.append(pre);
