@@ -119,7 +119,8 @@ header.hero .c .pre,header.hero .c .when{position:relative;z-index:4;text-shadow
 .fitrow figcaption{margin-top:.5rem;text-align:center;font:500 .64rem/1.35 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
 .fitnote{margin-top:1.2rem;font-size:.92rem}
 .fitnote a{text-decoration:underline;text-underline-offset:3px}
-@media (max-width:720px){.fitrow{max-width:calc(100vw - 2.4rem);display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:.5rem;-webkit-overflow-scrolling:touch}.fitrow figure{flex:0 0 38%;scroll-snap-align:start}}
+.fittabs{display:none}
+@media (max-width:720px){.fittabs{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.3rem}.fittabs button{min-height:46px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:500 .78rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.fittabs button[aria-pressed="true"]{background:var(--ink);color:#f4f0e4}.fits[data-show="w"] .fm,.fits[data-show="m"] .fw{display:none}.fits h4{text-align:center;margin-top:1.6rem}.fitrow{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem .4rem}.fitrow figure{flex:0 0 calc((100% - .8rem)/3)}.fitrow figcaption{margin-top:.35rem}}
 </style></head><body>
 <script>
 /* a reload always starts at the landing page */
@@ -1049,8 +1050,11 @@ REGISTRY.forEach((r) => {
 // outfit pictures (AI-generated, for inspiration)
 const OUTFITS = [["Rust, mustard & brown", "gown", ["Burnt orange", "Rust", "Mustard", "Terracotta", "Brown"]], ["Olive & sage", "gown", ["Olive", "Sage", "Moss", "Olive floral", "Deep olive"]], ["Fig, rose & champagne", "gown", ["Fig", "Mauve", "Dusty rose", "Taupe", "Champagne"]], ["Suits", "suit", ["Olive", "Brown", "Stone", "Taupe", "Rust & charcoal"]], ["Mixed pieces", "outfit", ["White & olive", "Camel & brown", "Sage & cream", "Fig & charcoal", "Brown & mustard"]]];
 function outfitPhotos() {
-  const w = el("div", "fits");
-  OUTFITS.forEach(([t, k, names], r) => { w.append(el("h4", null, t)); const g = el("div", "fitrow"); names.forEach((n, c) => { const f = el("figure"), im = el("img"); im.loading = "lazy"; im.width = 560; im.height = 840; im.alt = n + " " + k; im.src = "photos/attire/" + (r + 1) + "-" + (c + 1) + ".webp"; f.append(im, el("figcaption", null, n)); g.append(f); }); w.append(g); });
+  const w = el("div", "fits"); w.dataset.show = "w";
+  const tb = el("div", "fittabs"); tb.setAttribute("role", "group"); tb.setAttribute("aria-label", "Show outfits");
+  [["w", "Dresses"], ["m", "Suits"]].forEach(([k, t]) => { const b = el("button", null, t); b.type = "button"; b.setAttribute("aria-pressed", k === "w"); b.addEventListener("click", () => { w.dataset.show = k; tb.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); }); tb.append(b); });
+  w.append(tb);
+  OUTFITS.forEach(([t, k, names], r) => { const sec = el("div", r < 3 ? "fw" : "fm"); sec.append(el("h4", null, t)); const g = el("div", "fitrow"); names.forEach((n, c) => { const f = el("figure"), im = el("img"); im.loading = "lazy"; im.width = 560; im.height = 840; im.alt = n + " " + k; im.src = "photos/attire/" + (r + 1) + "-" + (c + 1) + ".webp"; f.append(im, el("figcaption", null, n)); g.append(f); }); sec.append(g); w.append(sec); });
   const n = el("p", "fitnote"); n.innerHTML = 'Images are for inspiration only. More ideas on Pinterest: <a href="https://pin.it/2n0pH54K3" target="_blank" rel="noopener">moody &amp; earthy</a> and <a href="https://www.pinterest.com/pin/621707923604146236/" target="_blank" rel="noopener">warm &amp; satin</a>.'; w.append(n);
   return w;
 }
